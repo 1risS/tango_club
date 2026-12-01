@@ -53,49 +53,17 @@ const es: Dictionary = {
       "Grupos chicos, hasta {group}",
       "No hace falta saber bailar",
     ],
-    compare: {
-      eyebrow: "No es una cena-show",
-      title: "El show es parte de la noche, no *toda* la noche.",
-      intro:
-        "En las cenas-show estás en un teatro con cientos de turistas mirando acrobacias sobre un escenario. La milonga es donde la gente de Buenos Aires va a bailar de verdad. Te llevamos ahí, como lo haría un amigo.",
-      showHeader: "Cena-show de tango",
-      usHeader: "Una noche con La Yunta",
-      rows: [
-        {
-          label: "Dónde estás",
-          show: "Una butaca frente a un escenario",
-          us: "Una mesa al borde de una pista de verdad",
-        },
-        {
-          label: "Quiénes te rodean",
-          show: "Cientos de turistas",
-          us: "Tu grupo y los porteños que bailan ahí todas las semanas",
-        },
-        {
-          label: "El espectáculo",
-          show: "Tango de escenario con acrobacias",
-          us: "Una pareja profesional bailando tango de salón en la pista, a pocos metros",
-        },
-        {
-          label: "La música",
-          show: "Una orquesta de show en el escenario",
-          us: "Una orquesta en vivo hacia el final: la bailás o la escuchás",
-        },
-        {
-          label: "Bailar",
-          show: "Mirás",
-          us: "Primero una clase para principiantes, después bailás si querés",
-        },
-        {
-          label: "Cómo se siente",
-          show: "Ser público",
-          us: "Salir con amigos porteños",
-        },
-      ],
-    },
     how: {
       eyebrow: "Cómo es la noche",
       title: "Del café al último tango.",
+      intro:
+        "En las cenas-show mirás desde una butaca, entre cientos de turistas. La milonga es donde los porteños van a bailar de verdad: te llevamos ahí, como lo haría un amigo.",
+      contrast: {
+        showLabel: "Cena-show de tango",
+        show: "Ser público",
+        usLabel: "Una noche con La Yunta",
+        us: "Salir con amigos porteños",
+      },
       steps: [
         {
           when: "30 min antes de la clase",

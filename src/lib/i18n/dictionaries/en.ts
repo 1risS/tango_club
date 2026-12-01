@@ -54,49 +54,17 @@ const en = {
       "Small groups, up to {group}",
       "No dance experience needed",
     ],
-    compare: {
-      eyebrow: "Not a dinner show",
-      title: "The show is part of the night — not the *whole* night.",
-      intro:
-        "Tango dinner shows put you in a theater with hundreds of tourists, watching acrobatics on a stage. A milonga is where people in Buenos Aires actually go to dance. We take you there, like friends would.",
-      showHeader: "Tango dinner show",
-      usHeader: "A night with La Yunta",
-      rows: [
-        {
-          label: "Where you are",
-          show: "A theater seat facing a stage",
-          us: "A table at the edge of a real dance floor",
-        },
-        {
-          label: "Who's around you",
-          show: "Hundreds of tourists",
-          us: "Your small group and the locals who dance there every week",
-        },
-        {
-          label: "The performance",
-          show: "Stage tango with acrobatics",
-          us: "A professional couple dancing salon tango on the floor, a few meters away",
-        },
-        {
-          label: "The music",
-          show: "A show orchestra on stage",
-          us: "A live orchestra late in the night — dance to it or just listen",
-        },
-        {
-          label: "Dancing",
-          show: "You watch",
-          us: "A beginner class first, then dance if you want",
-        },
-        {
-          label: "How it feels",
-          show: "Being an audience",
-          us: "Going out with porteño friends",
-        },
-      ],
-    },
     how: {
       eyebrow: "How a night goes",
       title: "From a café to the last tango.",
+      intro:
+        "Dinner shows sit you in a theater full of tourists. A milonga is where people in Buenos Aires actually go to dance — we take you there, like friends would.",
+      contrast: {
+        showLabel: "Tango dinner show",
+        show: "Being an audience",
+        usLabel: "A night with La Yunta",
+        us: "Going out with porteño friends",
+      },
       steps: [
         {
           when: "30 min before the class",

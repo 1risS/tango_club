@@ -20,7 +20,6 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  *   data-reveal-group     its [data-reveal-item] children come in one after another
  *   data-delay="0.2"      extra delay (seconds) for any of the above
  *   data-timeline         line that draws with scroll; [data-timeline-step] light up as it passes
- *   data-compare          [data-compare-show] fades back while [data-compare-us] comes forward
  *   data-marquee          endless band whose speed follows the scroll
  *   data-trail            soft light trail behind the pointer (desktop only)
  *   data-magnetic         button that leans toward the pointer
@@ -140,26 +139,6 @@ function setupTimelines(root: HTMLElement) {
   });
 }
 
-function setupCompare(root: HTMLElement) {
-  root.querySelectorAll<HTMLElement>("[data-compare]").forEach((compare) => {
-    const show = compare.querySelector<HTMLElement>("[data-compare-show]");
-    const us = compare.querySelector<HTMLElement>("[data-compare-us]");
-    const scroll = { trigger: compare, start: "top 80%", end: "center 45%", scrub: 0.8 };
-
-    if (show) {
-      gsap.fromTo(show, { autoAlpha: 1, scale: 1, filter: "saturate(1)" }, { autoAlpha: 0.5, scale: 0.97, filter: "saturate(0)", ease: "none", scrollTrigger: scroll });
-    }
-    if (us) {
-      gsap.fromTo(us, { autoAlpha: 0.6, y: 60 }, { autoAlpha: 1, y: 0, ease: "none", scrollTrigger: scroll });
-      gsap.fromTo(
-        us.querySelectorAll("[data-compare-row]"),
-        { autoAlpha: 0, x: 20 },
-        { autoAlpha: 1, x: 0, duration: 1, ease: EASE, stagger: 0.08, scrollTrigger: { trigger: us, start: "top 70%", once: true } },
-      );
-    }
-  });
-}
-
 function setupMarquees(root: HTMLElement, lenis: Lenis | null) {
   const cleanups: (() => void)[] = [];
   root.querySelectorAll<HTMLElement>("[data-marquee]").forEach((marquee) => {
@@ -273,7 +252,6 @@ export function MotionProvider() {
       }
       setupReveals(document.body);
       setupTimelines(document.body);
-      setupCompare(document.body);
       cleanups.push(setupMarquees(document.body, lenis));
     });
 

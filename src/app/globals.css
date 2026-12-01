@@ -326,8 +326,7 @@ html {
    script removes the class after a few seconds and everything shows. */
 .motion [data-reveal],
 .motion [data-reveal-item],
-.motion [data-timeline-content],
-.motion [data-compare-row] {
+.motion [data-timeline-content] {
   visibility: hidden;
 }
 

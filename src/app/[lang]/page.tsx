@@ -83,42 +83,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <Marquee />
 
-      {/* ── Not a dinner show: two scenes side by side ── */}
-      <section className="border-y border-line bg-panel/70">
-        <div className="mx-auto w-full max-w-7xl px-5 py-16 md:px-8 md:py-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow" data-reveal="up">{t.compare.eyebrow}</p>
-            <h2 data-reveal="lines" className={sectionTitle}><AccentText text={t.compare.title} /></h2>
-            <p data-reveal="up" data-delay="0.2" className="mt-5 text-lg leading-8 text-muted">{t.compare.intro}</p>
-          </div>
-
-          <div data-compare className="mt-12 grid gap-5 lg:grid-cols-[0.8fr_1.2fr] lg:items-stretch">
-            <div data-compare-show className="rounded-xl border border-line p-6 md:p-8">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">{t.compare.showHeader}</h3>
-              <dl className="mt-6 space-y-5">
-                {t.compare.rows.map((row) => (
-                  <div key={row.label}>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted/70">{row.label}</dt>
-                    <dd className="mt-1 text-base text-muted">{row.show}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div data-compare-us className="rounded-xl border border-accent-gold/40 bg-wine/60 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.35)] md:p-8">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-accent-gold">{t.compare.usHeader}</h3>
-              <dl className="mt-6 space-y-5">
-                {t.compare.rows.map((row) => (
-                  <div key={row.label} data-compare-row>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground/60">{row.label}</dt>
-                    <dd className="mt-1 text-lg font-medium text-foreground md:text-xl">{row.us}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── Host (moved up: the person is the main trust signal) ── */}
       <section className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
         <Photo src="/photos/iris.jpg" alt={dict.photos.host} reveal position="45% 30%" sizes="(min-width: 1024px) 28rem, 100vw" className="aspect-4/3 w-full max-w-md sm:aspect-square" />
@@ -143,6 +107,17 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="eyebrow" data-reveal="up">{t.how.eyebrow}</p>
             <h2 data-reveal="lines" className={sectionTitle}>{t.how.title}</h2>
+            <p data-reveal="up" data-delay="0.2" className="mt-5 max-w-md text-lg leading-8 text-muted">{t.how.intro}</p>
+            <div data-reveal-group data-delay="0.3" className="mt-8 grid max-w-md gap-3">
+              <div data-reveal-item className="rounded-lg border border-line px-5 py-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted/70">{t.how.contrast.showLabel}</p>
+                <p className="mt-1 text-lg text-muted line-through decoration-accent/70">{t.how.contrast.show}</p>
+              </div>
+              <div data-reveal-item className="rounded-lg border border-accent-gold/40 bg-wine/60 px-5 py-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-gold">{t.how.contrast.usLabel}</p>
+                <p className="mt-1 text-xl font-medium text-foreground">{t.how.contrast.us}</p>
+              </div>
+            </div>
           </div>
           <ol data-timeline className="relative border-l border-accent-gold/25">
             <span data-timeline-progress className="absolute -left-px top-0 h-full w-px bg-accent-gold" aria-hidden="true" />

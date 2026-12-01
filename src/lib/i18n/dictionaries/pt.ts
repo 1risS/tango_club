@@ -53,49 +53,17 @@ const pt: Dictionary = {
       "Grupos pequenos, até {group}",
       "Não precisa saber dançar",
     ],
-    compare: {
-      eyebrow: "Não é um jantar com show",
-      title: "O show faz parte da noite, mas não é a noite *inteira*.",
-      intro:
-        "Nos jantares com show você fica em um teatro com centenas de turistas, assistindo a acrobacias no palco. A milonga é aonde as pessoas de Buenos Aires vão para dançar de verdade. Nós te levamos lá, como um amigo faria.",
-      showHeader: "Jantar com show de tango",
-      usHeader: "Uma noite com a La Yunta",
-      rows: [
-        {
-          label: "Onde você está",
-          show: "Uma poltrona de frente para o palco",
-          us: "Uma mesa na beira de uma pista de verdade",
-        },
-        {
-          label: "Quem está ao seu redor",
-          show: "Centenas de turistas",
-          us: "Seu grupo e os portenhos que dançam ali toda semana",
-        },
-        {
-          label: "A apresentação",
-          show: "Tango de palco com acrobacias",
-          us: "Um casal profissional dançando tango de salão na pista, a poucos metros",
-        },
-        {
-          label: "A música",
-          show: "Uma orquestra de show no palco",
-          us: "Uma orquestra ao vivo no fim da noite: dance ou só escute",
-        },
-        {
-          label: "Dançar",
-          show: "Você assiste",
-          us: "Primeiro uma aula para iniciantes, depois dance se quiser",
-        },
-        {
-          label: "Como é",
-          show: "Ser plateia",
-          us: "Sair com amigos portenhos",
-        },
-      ],
-    },
     how: {
       eyebrow: "Como é a noite",
       title: "Do café ao último tango.",
+      intro:
+        "Nos jantares com show você assiste de uma poltrona, entre centenas de turistas. A milonga é aonde os portenhos vão para dançar de verdade: nós te levamos lá, como um amigo faria.",
+      contrast: {
+        showLabel: "Jantar com show de tango",
+        show: "Ser plateia",
+        usLabel: "Uma noite com a La Yunta",
+        us: "Sair com amigos portenhos",
+      },
       steps: [
         {
           when: "30 min antes da aula",
