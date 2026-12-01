@@ -39,6 +39,8 @@ pnpm deploy    # build and deploy (keeps the variables set in the dashboard)
 ```
 
 - Config: `wrangler.jsonc`, `open-next.config.ts`, `worker.ts` (entry: OpenNext's fetch + the cron).
+- Keep local variables in `.env.development.local`, **not** `.env.local`: the OpenNext build bundles `.env.local`
+  into the production worker as fallback values (that's how local admin credentials ended up live once).
 - Runtime variables and secrets live in Cloudflare (dashboard → Workers → la-yunta → Settings → Variables,
   or `pnpm exec wrangler secret put NAME`). Same names as `.env.example`.
 - The database must be reachable from the internet (e.g. Neon). Workers can't share a socket between
@@ -52,7 +54,7 @@ pnpm deploy    # build and deploy (keeps the variables set in the dashboard)
 
 ```bash
 docker compose up -d      # PostgreSQL
-cp .env.example .env.local  # then fill it in
+cp .env.example .env.development.local  # then fill it in
 pnpm install
 pnpm dev
 ```
