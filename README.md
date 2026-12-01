@@ -26,8 +26,27 @@ Small-group nights at real Buenos Aires milongas, for visitors. Next.js 16 + Pos
 `GET /api/cron/attendance` emails every booking for an outing **today or tomorrow** (Buenos Aires time) that
 hasn't received the request yet. It requires `Authorization: Bearer $CRON_SECRET`.
 
-`vercel.json` schedules it daily at 14:00 UTC (11:00 in Buenos Aires); Vercel sends the secret automatically when
-`CRON_SECRET` is set. On another host, call that URL once a day from any cron service with the header.
+On Cloudflare, a Cron Trigger (`wrangler.jsonc` → `triggers.crons`, daily at 14:00 UTC = 11:00 in Buenos Aires)
+runs the `scheduled` handler in `worker.ts`, which calls that route with the secret.
+
+## Deploy (Cloudflare Workers)
+
+The app runs on Cloudflare Workers through the OpenNext adapter (`@opennextjs/cloudflare`).
+
+```bash
+pnpm preview   # build for Workers and run it locally (wrangler dev)
+pnpm deploy    # build and deploy (keeps the variables set in the dashboard)
+```
+
+- Config: `wrangler.jsonc`, `open-next.config.ts`, `worker.ts` (entry: OpenNext's fetch + the cron).
+- Runtime variables and secrets live in Cloudflare (dashboard → Workers → la-yunta → Settings → Variables,
+  or `pnpm exec wrangler secret put NAME`). Same names as `.env.example`.
+- The database must be reachable from the internet (e.g. Neon). Workers can't share a socket between
+  requests, so `src/lib/db.ts` opens one connection per query: use a **pooled** connection string
+  (Neon's `-pooler` host) or Cloudflare Hyperdrive.
+- Note: Next.js `proxy.ts` (language redirects) runs as Node.js middleware, which OpenNext marks as
+  experimental on Cloudflare. It works in `pnpm preview`; if it ever breaks, the redirects can move to
+  `next.config.ts` rules.
 
 ## Local development
 

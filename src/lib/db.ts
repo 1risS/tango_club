@@ -1,17 +1,17 @@
 import "server-only";
 
-import { Pool, types } from "pg";
+import { Client, types } from "pg";
 
 // Keep DATE columns as "YYYY-MM-DD" strings. The default parser turns them into
 // JS Dates at local midnight, which shifts the day depending on the server's time zone.
 types.setTypeParser(1082, (value: string) => value);
 
-type GlobalDatabaseState = typeof globalThis & {
-  __laYuntaPool?: Pool;
-  __laYuntaSchemaPromise?: Promise<void>;
-};
+// On Cloudflare Workers a socket can't be shared between requests ("Cannot perform I/O on behalf of a
+// different request"), so instead of a global pool every query opens its own connection and closes it.
+// Use a pooled connection string (Neon's "-pooler" host or Cloudflare Hyperdrive) in production so this stays fast.
 
-const globalState = globalThis as GlobalDatabaseState;
+/** Set once the tables exist, so later queries skip the CREATE TABLE IF NOT EXISTS round trips. */
+let schemaReady = false;
 
 function getConnectionString() {
   const connectionString = process.env.DATABASE_URL;
@@ -23,25 +23,26 @@ function getConnectionString() {
   return connectionString;
 }
 
-function getPool() {
-  if (!globalState.__laYuntaPool) {
-    const connectionString = getConnectionString();
-
-    globalState.__laYuntaPool = new Pool({
-      connectionString,
-      ssl: connectionString.includes("neon.tech") ? { rejectUnauthorized: false } : undefined,
-    });
+async function withClient<T>(run: (client: Client) => Promise<T>) {
+  const connectionString = getConnectionString();
+  const client = new Client({
+    connectionString,
+    ssl: connectionString.includes("neon.tech") ? { rejectUnauthorized: false } : undefined,
+  });
+  await client.connect();
+  try {
+    return await run(client);
+  } finally {
+    await client.end().catch(() => {});
   }
-
-  return globalState.__laYuntaPool;
 }
 
-async function ensureSchema() {
-  if (!globalState.__laYuntaSchemaPromise) {
-    const pool = getPool();
+async function ensureSchema(client: Client) {
+  if (schemaReady) {
+    return;
+  }
 
-    globalState.__laYuntaSchemaPromise = (async () => {
-      await pool.query(`
+  await client.query(`
         CREATE TABLE IF NOT EXISTS outings (
           id UUID PRIMARY KEY,
           slug TEXT NOT NULL UNIQUE,
@@ -65,11 +66,11 @@ async function ensureSchema() {
         )
       `);
 
-      await pool.query(`
+  await client.query(`
         CREATE INDEX IF NOT EXISTS outings_date_idx ON outings (date)
       `);
 
-      await pool.query(`
+  await client.query(`
         CREATE TABLE IF NOT EXISTS bookings (
           id UUID PRIMARY KEY,
           outing_id UUID NOT NULL REFERENCES outings(id) ON DELETE CASCADE,
@@ -88,23 +89,20 @@ async function ensureSchema() {
         )
       `);
 
-      await pool.query(`
+  await client.query(`
         CREATE INDEX IF NOT EXISTS bookings_outing_idx ON bookings (outing_id)
       `);
-    })().catch((error) => {
-      // Let the next request retry instead of caching the failure forever.
-      globalState.__laYuntaSchemaPromise = undefined;
-      throw error;
-    });
-  }
 
-  await globalState.__laYuntaSchemaPromise;
+  // Concurrent first requests may both run this: every statement is idempotent.
+  schemaReady = true;
 }
 
 export async function query<Row extends Record<string, unknown>>(
   text: string,
   values: unknown[] = [],
 ) {
-  await ensureSchema();
-  return getPool().query<Row>(text, values);
+  return withClient(async (client) => {
+    await ensureSchema(client);
+    return client.query<Row>(text, values);
+  });
 }

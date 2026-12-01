@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "la-yunta",
+  // Custom entry: re-exports the OpenNext worker's fetch and adds the daily cron (see worker.ts).
+  "main": "worker.ts",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Must match "name" above.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "la-yunta"
+    }
+  ],
+  "triggers": {
+    // 14:00 UTC = 11:00 in Buenos Aires: "are you still coming?" emails for today's and tomorrow's nights.
+    "crons": ["0 14 * * *"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}
