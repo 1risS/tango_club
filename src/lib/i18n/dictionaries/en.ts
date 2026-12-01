@@ -23,10 +23,13 @@ const en = {
     questions: "Questions? Reply to any of our emails and Iris will get back to you.",
   },
   photos: {
-    soon: "Photo coming soon",
-    hero: "The group at a table by the dance floor",
-    floor: "Couples dancing at a neighborhood milonga",
-    host: "Iris, your host",
+    hero: "A couple dancing tango in a close embrace, in warm evening light",
+    milonga: "Couples dancing on the floor while others watch from their tables",
+    exhibition: "A couple in a red dress and dark suit dancing tango as people watch",
+    orchestra: "Musicians in silhouette, playing on stage",
+    late: "Dancers' feet on the floor under string lights, late in the night",
+    floor: "Couples dancing on a milonga floor",
+    host: "Iris dancing at a milonga, seen from behind",
   },
   common: {
     perPerson: "per person",
@@ -40,7 +43,7 @@ const en = {
   },
   home: {
     eyebrow: "Tango nights in Buenos Aires",
-    title: "Skip the tango show. Go where porteños actually dance.",
+    title: "Skip the tango show. Go where *porteños* actually dance.",
     subtitle:
       "Join a small group, led by a local host, for a night at a real neighborhood milonga. Take a beginner class, watch a professional couple dance, and stay for the live orchestra.",
     ctaPrimary: "See upcoming nights",
@@ -53,7 +56,7 @@ const en = {
     ],
     compare: {
       eyebrow: "Not a dinner show",
-      title: "The show is part of the night — not the whole night.",
+      title: "The show is part of the night — not the *whole* night.",
       intro:
         "Tango dinner shows put you in a theater with hundreds of tourists, watching acrobatics on a stage. A milonga is where people in Buenos Aires actually go to dance. We take you there, like friends would.",
       showHeader: "Tango dinner show",
@@ -160,7 +163,7 @@ const en = {
       seeAll: "All questions",
     },
     final: {
-      title: "Spend a night in Buenos Aires like a local.",
+      title: "Spend a night in Buenos Aires like a *local*.",
       text: "Groups are small. Book your spot and we'll email you everything you need.",
       cta: "See upcoming nights",
     },
@@ -211,7 +214,7 @@ const en = {
   },
   nights: {
     eyebrow: "Upcoming nights",
-    title: "Pick a night at the milonga.",
+    title: "Pick a night at the *milonga*.",
     intro:
       "Each night is at a different milonga Iris loves. Same plan every time: meet at a café, beginner class, exhibition, live orchestra.",
     empty: "New nights are coming soon. Check back in a few days.",

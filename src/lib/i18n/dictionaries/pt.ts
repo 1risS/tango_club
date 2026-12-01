@@ -22,10 +22,13 @@ const pt: Dictionary = {
     questions: "Dúvidas? Responda a qualquer um dos nossos e-mails e a Iris te responde.",
   },
   photos: {
-    soon: "Foto em breve",
-    hero: "O grupo em uma mesa ao lado da pista",
-    floor: "Casais dançando em uma milonga de bairro",
-    host: "Iris, sua anfitriã",
+    hero: "Um casal dançando tango em abraço fechado, com luz quente da noite",
+    milonga: "Casais dançando na pista enquanto outros assistem das mesas",
+    exhibition: "Um casal de vestido vermelho e terno escuro dançando tango enquanto as pessoas assistem",
+    orchestra: "Músicos na contraluz tocando em um palco",
+    late: "Pés de dançarinos na pista sob cordões de luzes, já tarde",
+    floor: "Casais dançando na pista de uma milonga",
+    host: "Iris dançando em uma milonga, de costas",
   },
   common: {
     perPerson: "por pessoa",
@@ -39,7 +42,7 @@ const pt: Dictionary = {
   },
   home: {
     eyebrow: "Noites de tango em Buenos Aires",
-    title: "Esqueça o show. Vá aonde os portenhos dançam de verdade.",
+    title: "Esqueça o show. Vá aonde os *portenhos* dançam de verdade.",
     subtitle:
       "Junte-se a um grupo pequeno, com uma anfitriã local, para uma noite em uma milonga de bairro de verdade. Faça uma aula para iniciantes, veja um casal profissional dançar e fique para a orquestra ao vivo.",
     ctaPrimary: "Ver próximas noites",
@@ -52,7 +55,7 @@ const pt: Dictionary = {
     ],
     compare: {
       eyebrow: "Não é um jantar com show",
-      title: "O show faz parte da noite, mas não é a noite inteira.",
+      title: "O show faz parte da noite, mas não é a noite *inteira*.",
       intro:
         "Nos jantares com show você fica em um teatro com centenas de turistas, assistindo a acrobacias no palco. A milonga é aonde as pessoas de Buenos Aires vão para dançar de verdade. Nós te levamos lá, como um amigo faria.",
       showHeader: "Jantar com show de tango",
@@ -159,7 +162,7 @@ const pt: Dictionary = {
       seeAll: "Todas as perguntas",
     },
     final: {
-      title: "Viva uma noite em Buenos Aires como um portenho.",
+      title: "Viva uma noite em Buenos Aires como um *portenho*.",
       text: "Os grupos são pequenos. Reserve seu lugar e enviamos por e-mail tudo o que você precisa.",
       cta: "Ver próximas noites",
     },
@@ -210,7 +213,7 @@ const pt: Dictionary = {
   },
   nights: {
     eyebrow: "Próximas noites",
-    title: "Escolha uma noite de milonga.",
+    title: "Escolha uma noite de *milonga*.",
     intro:
       "Cada noite é em uma milonga diferente que a Iris adora. O plano é sempre o mesmo: café, aula para iniciantes, exibição e orquestra ao vivo.",
     empty: "Novas noites em breve. Volte a conferir em alguns dias.",

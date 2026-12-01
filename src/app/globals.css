@@ -36,7 +36,7 @@
   --color-accent-gold: var(--accent-gold);
   --color-success: var(--success);
   --color-danger: var(--danger);
-  --font-sans: var(--font-manrope);
+  --font-sans: var(--font-bricolage);
 }
 
 * {
@@ -65,7 +65,8 @@ body {
   isolation: isolate;
   background: transparent;
   color: var(--foreground);
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-bricolage), sans-serif;
+  font-variation-settings: "opsz" 14;
 }
 
 body::before,
@@ -145,8 +146,26 @@ summary::-webkit-details-marker {
   display: none;
 }
 
+/* Headings: condensed, bold, uppercase, like a neighborhood milonga poster.
+   font-style is forced to normal so leftover `italic` utilities don't fake-slant the grotesque. */
 .font-display {
-  font-family: var(--font-cormorant), serif;
+  font-family: var(--font-bricolage), sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wdth" 75, "opsz" 96;
+}
+
+/* Accent words inside headings and the marquee: italic serif, normal case. */
+.font-accent {
+  font-family: var(--font-instrument-serif), serif;
+  font-weight: 400;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: 0;
+  font-variation-settings: normal;
+  color: #e8d3a8;
 }
 
 .eyebrow {

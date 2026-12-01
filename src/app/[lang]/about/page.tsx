@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PhotoPlaceholder } from "@/components/photo-placeholder";
+import { Photo } from "@/components/photo";
 import { formatList } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n";
 import { hasLocale } from "@/lib/i18n/config";
@@ -40,7 +40,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       </div>
 
       <section className="mt-16 grid gap-10 border-t border-line pt-14 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-        <PhotoPlaceholder description={dict.photos.host} soonLabel={dict.photos.soon} reveal className="aspect-4/3 w-full max-w-md sm:aspect-square" />
+        <Photo src="/photos/iris.jpg" alt={dict.photos.host} reveal position="45% 30%" sizes="(min-width: 1024px) 28rem, 100vw" className="aspect-4/3 w-full max-w-md sm:aspect-square" />
         <div>
           <p className="eyebrow" data-reveal="up">{t.hostTitle}</p>
           <h2 data-reveal="lines" className="font-display mt-4 text-4xl italic text-foreground md:text-5xl">{dict.home.host.title}</h2>

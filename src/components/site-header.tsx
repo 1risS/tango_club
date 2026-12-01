@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { ShaderLogo } from "@/components/shader-logo";
+import { OchoMark } from "@/components/ocho-mark";
 import type { Locale } from "@/lib/i18n/config";
 
 type SiteHeaderProps = {
@@ -40,8 +40,8 @@ export function SiteHeader({ locale, labels }: SiteHeaderProps) {
     <header data-site-header className="sticky top-0 z-50 border-b border-line bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8">
         <Link href={`/${locale}`} className="inline-flex min-w-0 items-center gap-3" onClick={close} aria-label={labels.home}>
-          <ShaderLogo className="h-10 w-10 shrink-0 rounded-full" />
-          <span className="font-display text-[1.6rem] leading-none text-foreground">La Yunta</span>
+          <OchoMark className="h-10 w-10 shrink-0" />
+          <span className="font-display text-[1.75rem] leading-none text-foreground">La Yunta</span>
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-muted lg:flex" aria-label="Main">

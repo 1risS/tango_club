@@ -14,7 +14,12 @@ export function Marquee() {
           <div key={half} className="flex shrink-0 items-center">
             {sequence.map((word, index) => (
               <span key={`${half}-${index}`} className="flex items-center">
-                <span className="font-display px-6 text-4xl italic text-foreground/85 md:px-10 md:text-6xl">{word}</span>
+                {/* Alternating faces, like a hand-made milonga poster. */}
+                <span
+                  className={`px-6 text-4xl md:px-10 md:text-6xl ${index % 2 === 0 ? "font-display text-foreground/85" : "font-accent"}`}
+                >
+                  {word}
+                </span>
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-gold" />
               </span>
             ))}

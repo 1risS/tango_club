@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookingForm } from "@/components/booking-form";
-import { PhotoPlaceholder } from "@/components/photo-placeholder";
+import { Photo } from "@/components/photo";
 import { addMinutes, formatDate, formatTime } from "@/lib/format";
 import { getDictionary } from "@/lib/i18n";
 import { hasLocale } from "@/lib/i18n/config";
@@ -120,7 +120,7 @@ export default async function OutingPage({ params }: PageProps<"/[lang]/nights/[
             <p className="mt-4 max-w-prose whitespace-pre-line text-lg leading-8 text-muted">{description}</p>
           </section>
 
-          <PhotoPlaceholder description={dict.photos.floor} soonLabel={dict.photos.soon} reveal className="mt-12 aspect-video w-full" />
+          <Photo src="/photos/floor.jpg" alt={dict.photos.floor} reveal sizes="(min-width: 1024px) 50vw, 100vw" className="mt-12 aspect-video w-full" />
 
           <section className="mt-12">
             <h2 className="eyebrow">{t.tonightTitle}</h2>

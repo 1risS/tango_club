@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { logoutAdminAction } from "@/app/admin/actions";
-import { cormorant, manrope } from "@/app/fonts";
+import { fontVariables } from "@/app/fonts";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import "../globals.css";
 
@@ -14,7 +14,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   const isAuthenticated = await isAdminAuthenticated();
 
   return (
-    <html lang="es" className={`${manrope.variable} ${cormorant.variable} h-full antialiased`}>
+    <html lang="es" className={`${fontVariables} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <header className="border-b border-line bg-panel">
           <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">

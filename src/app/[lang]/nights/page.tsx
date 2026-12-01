@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AccentText } from "@/components/accent-text";
 import { OutingCard } from "@/components/outing-card";
 import { getDictionary } from "@/lib/i18n";
 import { hasLocale } from "@/lib/i18n/config";
@@ -23,7 +24,7 @@ export default async function NightsPage({ params }: PageProps<"/[lang]/nights">
       <section className="page-hero">
         <p className="eyebrow" data-reveal="up">{dict.nights.eyebrow}</p>
         <h1 data-reveal="lines" data-delay="0.1" className="font-display mt-4 max-w-4xl text-5xl italic leading-[0.98] text-foreground md:text-7xl">
-          {dict.nights.title}
+          <AccentText text={dict.nights.title} />
         </h1>
         <p data-reveal="up" data-delay="0.4" className="mt-6 max-w-2xl text-lg leading-8 text-muted md:text-xl">{dict.nights.intro}</p>
       </section>

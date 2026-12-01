@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cormorant, manrope } from "@/app/fonts";
+import { fontVariables } from "@/app/fonts";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -48,7 +48,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     // suppressHydrationWarning: the inline script below adds the `motion` class before React hydrates.
-    <html lang={lang} className={`${manrope.variable} ${cormorant.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang={lang} className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOTSTRAP }} />
       </head>
