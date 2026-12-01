@@ -16,9 +16,23 @@
       "service": "la-yunta"
     }
   ],
+  "hyperdrive": [
+    {
+      // Pooled connections to Neon, kept warm near the database (query caching disabled: bookings must be live).
+      "binding": "HYPERDRIVE",
+      "id": "1c0d06f3f3f3416b8cd56a776168de85",
+      // Used by `pnpm preview` / `next dev` instead of the real database.
+      "localConnectionString": "postgresql://omen_app:omen_local_dev@localhost:5432/omen_tango_club"
+    }
+  ],
   "triggers": {
     // 14:00 UTC = 11:00 in Buenos Aires: "are you still coming?" emails for today's and tomorrow's nights.
     "crons": ["0 14 * * *"]
+  },
+  // Run the Worker close to the database (Neon, us-east-1) instead of close to the visitor:
+  // each page makes several database round trips, the visitor only one.
+  "placement": {
+    "mode": "smart"
   },
   "observability": {
     "enabled": true
