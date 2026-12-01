@@ -6,14 +6,15 @@
   --panel: #0e0b0a;
   --surface: #151211;
   --line: #2e2824;
-  --muted: #7a7068;
+  --muted: #a39788; /* ~7:1 on --background (WCAG AA needs 4.5:1) */
   --brand-muted: #574e47;
   --button: #ede9e0;
   --button-active: #f5ede0;
   --button-disabled: #4d4540;
   --accent: #b5283b;
   --accent-soft: #1c0509;
-  --accent-red: #c49240;
+  --wine: #3d1119;
+  --accent-gold: #c9994a;
   --success: #4fb96e;
   --danger: #e05050;
 }
@@ -31,7 +32,8 @@
   --color-button-disabled: var(--button-disabled);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-accent-red: var(--accent-red);
+  --color-wine: var(--wine);
+  --color-accent-gold: var(--accent-gold);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --font-sans: var(--font-manrope);
@@ -91,7 +93,12 @@ body::before {
     );
   filter: blur(88px);
   opacity: 1;
-  animation: liquid-drift 28s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: liquid-drift 28s ease-in-out infinite alternate;
+  }
 }
 
 body::after {
@@ -110,16 +117,20 @@ body::after {
   opacity: 1;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+/* Element defaults live in the base layer so Tailwind utilities (text-*, etc.) can override them.
+   Unlayered rules always beat layered ones, which made every colored link render in the body color. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 }
 
 ::selection {
@@ -139,8 +150,20 @@ summary::-webkit-details-marker {
 }
 
 .eyebrow {
-  letter-spacing: 0.32em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+html {
+  scroll-padding-top: 5rem;
 }
 
 /* ── page-level hero: typography on background, no surface ─── */
@@ -155,21 +178,6 @@ summary::-webkit-details-marker {
     padding-bottom: 3.5rem;
     margin-bottom: 3.5rem;
   }
-}
-
-.editorial-frame {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.editorial-frame::after {
-  content: '';
-  position: absolute;
-  inset: 1.1rem;
-  border: 1px solid rgba(241, 244, 248, 0.07);
-  border-radius: 1.5rem;
-  pointer-events: none;
 }
 
 .liquid-glass {
@@ -261,123 +269,20 @@ summary::-webkit-details-marker {
 }
 
 .liquid-input::placeholder {
-  color: rgba(122, 112, 104, 0.8);
+  color: rgba(163, 151, 136, 0.7);
 }
 
 .liquid-input:focus {
-  border-color: rgba(237, 233, 224, 0.22);
-  outline: none;
+  border-color: rgba(237, 233, 224, 0.4);
+}
+
+.liquid-input[aria-invalid='true'] {
+  border-color: var(--danger);
 }
 
 .liquid-input option {
   background: var(--panel);
   color: var(--foreground);
-}
-
-/* ── editorial event row — horizontal listing on agenda ─── */
-.event-row {
-  display: grid;
-  grid-template-columns: 6.5rem 1fr auto;
-  align-items: baseline;
-  gap: 1.5rem;
-  padding-block: 1.25rem;
-  border-top: 1px solid var(--line);
-  transition: background 160ms ease;
-}
-
-.event-row:hover {
-  background: rgba(237, 233, 224, 0.025);
-}
-
-@media (max-width: 767px) {
-  .event-row {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-  }
-}
-
-.ambient-grid {
-  background-image: linear-gradient(
-      rgba(241, 244, 248, 0.05) 1px,
-      transparent 1px
-    ),
-    linear-gradient(90deg, rgba(241, 244, 248, 0.05) 1px, transparent 1px);
-  background-size: 2.75rem 2.75rem;
-}
-
-.ambient-orbit {
-  animation: ambient-float 10s ease-in-out infinite;
-}
-
-.ambient-orbit-delayed {
-  animation: ambient-float 13s ease-in-out infinite reverse;
-}
-
-.ambient-line {
-  animation: ambient-slide 14s linear infinite;
-}
-
-/* ── entrance & scroll-driven animations ─── */
-
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes reveal-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Page-load entrance: plays once on render */
-@media (prefers-reduced-motion: no-preference) {
-  .anim-up {
-    animation: reveal-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  .anim-in {
-    animation: reveal-in 0.8s ease both;
-  }
-}
-
-.anim-delay-100 {
-  animation-delay: 100ms;
-}
-.anim-delay-200 {
-  animation-delay: 200ms;
-}
-.anim-delay-300 {
-  animation-delay: 300ms;
-}
-.anim-delay-400 {
-  animation-delay: 400ms;
-}
-.anim-delay-500 {
-  animation-delay: 500ms;
-}
-
-/* Scroll-driven reveals: progressive enhancement for modern browsers */
-.scroll-reveal {
-  /* fallback: always visible */
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-reveal {
-      animation: reveal-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 32%;
-    }
-  }
 }
 
 @keyframes liquid-drift {
@@ -394,27 +299,47 @@ summary::-webkit-details-marker {
   }
 }
 
-@keyframes ambient-float {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
 
-  50% {
-    transform: translate3d(0, -12px, 0) scale(1.03);
-  }
+/* ── Motion system (see components/motion/motion-provider.tsx) ─── */
+
+/* The inline script in the layout adds .motion before first paint (unless reduced motion is on),
+   so animated elements start hidden instead of flashing. If the motion code never loads, the same
+   script removes the class after a few seconds and everything shows. */
+.motion [data-reveal],
+.motion [data-reveal-item],
+.motion [data-timeline-content],
+.motion [data-compare-row] {
+  visibility: hidden;
 }
 
-@keyframes ambient-slide {
-  0% {
-    transform: translateX(-8%);
-  }
+/* SplitText masks each heading line with overflow: clip. The display face has long descenders (g, y, p)
+   and accents, and our headings use a tight line-height, so give the mask room above and below and
+   cancel it with negative margins: glyphs aren't cut and the layout doesn't move. */
+.split-line-mask {
+  padding: 0.12em 0 0.24em;
+  margin: -0.12em 0 -0.24em;
+}
 
-  50% {
-    transform: translateX(8%);
-  }
+[data-trail] > :not(canvas) {
+  position: relative;
+  z-index: 1;
+}
 
-  100% {
-    transform: translateX(-8%);
-  }
+[data-timeline-dot] {
+  transition:
+    background-color 500ms ease,
+    color 500ms ease,
+    box-shadow 500ms ease,
+    border-color 500ms ease;
+}
+
+.is-active > [data-timeline-dot] {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  color: var(--background);
+  box-shadow: 0 0 0 6px rgba(201, 153, 74, 0.14), 0 0 28px rgba(201, 153, 74, 0.35);
+}
+
+[data-timeline-progress] {
+  transform-origin: top;
 }

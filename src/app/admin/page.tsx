@@ -1,140 +1,89 @@
 import Link from "next/link";
-import { logoutAdminAction } from "@/app/admin/actions";
 import { requireAdminAccess } from "@/lib/admin-auth";
-import { listReservations } from "@/lib/reservations";
+import { formatDate, formatTime } from "@/lib/format";
+import { listOutingsForAdmin, meetingTime, type OutingWithStats } from "@/lib/outings";
+import { TARGET_GROUP_SIZE } from "@/lib/site";
 
-function formatDate(dateString: string) {
-    return new Intl.DateTimeFormat("es-AR", {
-        dateStyle: "medium",
-        timeStyle: "short",
-    }).format(new Date(dateString));
+function OutingRow({ outing }: { outing: OutingWithStats }) {
+  const status = outing.cancelledAt ? "Cancelada" : outing.published ? null : "Borrador";
+
+  return (
+    <li>
+      <Link
+        href={`/admin/outings/${outing.id}`}
+        className="grid gap-3 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-foreground/25 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:items-center"
+      >
+        <div>
+          <p className="text-sm font-semibold text-accent-gold">{formatDate(outing.date, "es")}</p>
+          <p className="font-display mt-1 text-2xl italic">
+            {outing.milongaName}
+            {status ? <span className="ml-3 rounded-full border border-line px-2 py-0.5 align-middle font-sans text-xs not-italic text-muted">{status}</span> : null}
+          </p>
+          <p className="text-sm text-muted">
+            {outing.neighborhood} · encuentro {formatTime(meetingTime(outing), "es")}
+          </p>
+        </div>
+        <Stat label="Anotados" value={`${outing.peopleBooked} / ${TARGET_GROUP_SIZE}`} hint={`${outing.bookingCount} reservas`} />
+        <Stat label="Confirmados" value={String(outing.peopleConfirmed)} hint={`${outing.bookingsAwaiting} sin responder`} />
+        <Stat label="No vienen" value={String(outing.peopleDeclined)} />
+      </Link>
+    </li>
+  );
+}
+
+function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
+  return (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{label}</p>
+      <p className="text-xl font-semibold">{value}</p>
+      {hint ? <p className="text-xs text-muted">{hint}</p> : null}
+    </div>
+  );
 }
 
 export default async function AdminPage() {
-    await requireAdminAccess();
-    const reservations = await listReservations();
-    const pendingMessages = reservations.filter(
-        (reservation) => reservation.outboundStatus === "pending_dispatch",
-    ).length;
+  await requireAdminAccess();
+  const [upcoming, past] = await Promise.all([listOutingsForAdmin("upcoming"), listOutingsForAdmin("past")]);
 
-    return (
-        <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pb-16 pt-6 md:px-8 md:pb-24">
-            <section className="editorial-frame liquid-glass liquid-glass-strong rounded-[2rem] px-6 py-8 md:px-10 md:py-10">
-                <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-                    <div>
-                        <p className="text-sm uppercase tracking-[0.28em] text-muted">Admin</p>
-                        <h1 className="font-display mt-4 text-4xl tracking-tight md:text-5xl">
-                            Reservas hechas
-                        </h1>
-                        <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">
-                            Panel privado para revisar quien reservo, por que canal quiere ser contactado y el estado del mensaje preparado.
-                        </p>
-                    </div>
+  return (
+    <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-20 pt-10 md:px-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="font-display text-4xl italic md:text-5xl">Próximas salidas</h1>
+          <p className="mt-2 text-base text-muted">
+            Los números de reservas y confirmados solo los ves vos. El pedido de confirmación se manda solo el día anterior.
+          </p>
+        </div>
+        <Link
+          href="/admin/outings/new"
+          className="liquid-button liquid-button-primary inline-flex min-h-12 shrink-0 items-center justify-center rounded-full px-6 text-base font-semibold"
+        >
+          + Nueva salida
+        </Link>
+      </div>
 
-                    <form action={logoutAdminAction}>
-                        <button
-                            type="submit"
-                            className="liquid-button inline-flex min-h-12 items-center justify-center rounded-[1.2rem] px-5 text-base font-semibold text-foreground"
-                        >
-                            Cerrar sesion
-                        </button>
-                    </form>
-                </div>
+      {upcoming.length > 0 ? (
+        <ul className="mt-8 flex flex-col gap-3">
+          {upcoming.map((outing) => (
+            <OutingRow key={outing.id} outing={outing} />
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-8 rounded-xl border border-dashed border-line p-6 text-base text-muted">
+          No hay salidas próximas. Cargá la primera con “Nueva salida”.
+        </p>
+      )}
 
-                <div className="mt-8 grid gap-4 md:grid-cols-3">
-                    <article className="liquid-glass liquid-glass-soft rounded-[1.5rem] px-5 py-5">
-                        <p className="text-sm uppercase tracking-[0.22em] text-muted">Reservas</p>
-                        <p className="mt-3 text-4xl font-semibold">{reservations.length}</p>
-                    </article>
-                    <article className="liquid-glass liquid-glass-soft rounded-[1.5rem] px-5 py-5">
-                        <p className="text-sm uppercase tracking-[0.22em] text-muted">Mensajes pendientes</p>
-                        <p className="mt-3 text-4xl font-semibold">{pendingMessages}</p>
-                    </article>
-                    <article className="liquid-glass liquid-glass-soft rounded-[1.5rem] px-5 py-5">
-                        <p className="text-sm uppercase tracking-[0.22em] text-muted">Base</p>
-                        <p className="mt-3 text-lg font-semibold text-muted">Postgres local / Neon-ready</p>
-                    </article>
-                </div>
-            </section>
-
-            <section className="mt-8 flex flex-col gap-4">
-                {reservations.length === 0 ? (
-                    <article className="liquid-glass liquid-glass-soft rounded-[2rem] px-6 py-8 text-lg text-muted md:px-8">
-                        Todavia no hay reservas guardadas.
-                    </article>
-                ) : (
-                    reservations.map((reservation) => (
-                        <article
-                            key={reservation.id}
-                            className="liquid-glass liquid-glass-soft rounded-[2rem] px-6 py-6 md:px-8"
-                        >
-                            <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-                                <div>
-                                    <p className="text-sm uppercase tracking-[0.24em] text-muted">
-                                        {formatDate(reservation.createdAt)}
-                                    </p>
-                                    <h2 className="font-display mt-3 text-3xl tracking-tight">
-                                        {reservation.name}
-                                    </h2>
-                                    <p className="mt-2 text-lg text-muted">{reservation.eventTitle}</p>
-                                </div>
-
-                                <div className="grid gap-3 md:grid-cols-2 lg:min-w-[22rem]">
-                                    <div className="liquid-glass rounded-[1.4rem] px-4 py-4">
-                                        <p className="text-xs uppercase tracking-[0.22em] text-muted">Canal</p>
-                                        <p className="mt-2 text-lg font-semibold capitalize">{reservation.channel}</p>
-                                    </div>
-                                    <div className="liquid-glass rounded-[1.4rem] px-4 py-4">
-                                        <p className="text-xs uppercase tracking-[0.22em] text-muted">Estado mensaje</p>
-                                        <p className="mt-2 text-lg font-semibold">
-                                            {reservation.outboundStatus ?? "sin mensaje"}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                                <div className="liquid-glass rounded-[1.4rem] px-4 py-4">
-                                    <p className="text-xs uppercase tracking-[0.22em] text-muted">Contacto</p>
-                                    {reservation.contactUrl ? (
-                                        <Link
-                                            href={reservation.contactUrl}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            className="mt-2 inline-flex text-lg font-semibold text-foreground transition hover:text-muted"
-                                        >
-                                            {reservation.contactValue}
-                                        </Link>
-                                    ) : (
-                                        <p className="mt-2 text-lg font-semibold">{reservation.contactValue}</p>
-                                    )}
-                                </div>
-
-                                <div className="liquid-glass rounded-[1.4rem] px-4 py-4">
-                                    <p className="text-xs uppercase tracking-[0.22em] text-muted">Proveedor sugerido</p>
-                                    <p className="mt-2 text-lg font-semibold">
-                                        {reservation.outboundProviderHint ?? "sin definir"}
-                                    </p>
-                                </div>
-                            </div>
-
-                            {reservation.outboundMessageBody ? (
-                                <div className="liquid-glass mt-4 rounded-[1.4rem] px-4 py-4">
-                                    <p className="text-xs uppercase tracking-[0.22em] text-muted">Mensaje preparado</p>
-                                    <p className="mt-2 text-base leading-7 text-foreground">
-                                        {reservation.outboundMessageBody}
-                                    </p>
-                                    {reservation.outboundDispatchNote ? (
-                                        <p className="mt-3 text-sm leading-6 text-muted">
-                                            {reservation.outboundDispatchNote}
-                                        </p>
-                                    ) : null}
-                                </div>
-                            ) : null}
-                        </article>
-                    ))
-                )}
-            </section>
-        </main>
-    );
+      {past.length > 0 ? (
+        <details className="mt-14">
+          <summary className="cursor-pointer font-display text-2xl italic text-muted">Salidas pasadas ({past.length})</summary>
+          <ul className="mt-6 flex flex-col gap-3">
+            {past.map((outing) => (
+              <OutingRow key={outing.id} outing={outing} />
+            ))}
+          </ul>
+        </details>
+      ) : null}
+    </main>
+  );
 }

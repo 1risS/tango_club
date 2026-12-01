@@ -286,21 +286,46 @@ export function ShaderLogo({ className = "" }: ShaderLogoProps) {
         };
 
         let frameId = 0;
+        let lastDraw = -Infinity;
+        // The raymarcher is heavy for a 44px logo: cap it at 30fps, pause it when the tab is hidden,
+        // and draw a single still frame for visitors who prefer reduced motion.
+        const FRAME_INTERVAL = 1000 / 30;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        const render = (time: number) => {
+        const draw = (time: number) => {
             resize();
             gl.clear(gl.COLOR_BUFFER_BIT);
             gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
             gl.uniform1f(timeLocation, time * 0.001);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
+
+        const render = (time: number) => {
+            if (time - lastDraw >= FRAME_INTERVAL) {
+                lastDraw = time;
+                draw(time);
+            }
             frameId = window.requestAnimationFrame(render);
         };
 
+        const onVisibilityChange = () => {
+            window.cancelAnimationFrame(frameId);
+            if (!document.hidden && !reducedMotion) {
+                frameId = window.requestAnimationFrame(render);
+            }
+        };
+
         setIsReady(true);
-        frameId = window.requestAnimationFrame(render);
+        if (reducedMotion) {
+            draw(2000);
+        } else {
+            frameId = window.requestAnimationFrame(render);
+            document.addEventListener("visibilitychange", onVisibilityChange);
+        }
 
         return () => {
             window.cancelAnimationFrame(frameId);
+            document.removeEventListener("visibilitychange", onVisibilityChange);
             gl.deleteBuffer(buffer);
             gl.deleteProgram(program);
         };

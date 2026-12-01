@@ -1,88 +1,61 @@
 import "server-only";
 
-import type { ReservationRecord } from "@/lib/reservations";
-
-type MailgunSendResult = {
-  attempted: boolean;
-  sent: boolean;
-  error?: string;
+export type EmailMessage = {
+  to: string;
+  subject: string;
+  text: string;
+  html?: string;
 };
 
-function cleanString(value: string | undefined) {
-  return value?.trim() ?? "";
+export type SendResult = { sent: boolean; error?: string };
+
+function env(name: string) {
+  return process.env[name]?.trim() ?? "";
 }
 
-function getMailgunDomain(fromAddress: string) {
-  const explicitDomain = cleanString(process.env.MAILGUN_DOMAIN);
-
-  if (explicitDomain) {
-    return explicitDomain;
-  }
-
-  const atIndex = fromAddress.lastIndexOf("@");
-  return atIndex > -1 ? fromAddress.slice(atIndex + 1) : "";
-}
-
-function buildReservationEmailText(reservation: ReservationRecord) {
-  return [
-    `Hola ${reservation.name},`,
-    "",
-    `Recibimos tu reserva para ${reservation.eventTitle}.`,
-    "",
-    "En breve te confirmamos disponibilidad por este medio.",
-    "",
-    "Gracias por sumarte a Omen Tango Club.",
-  ].join("\n");
-}
-
-export async function sendReservationEmailConfirmation(
-  reservation: ReservationRecord,
-): Promise<MailgunSendResult> {
-  if (reservation.channel !== "email") {
-    return { attempted: false, sent: false };
-  }
-
-  const apiKey = cleanString(process.env.MAILGUN_API_KEY);
+export async function sendEmail(message: EmailMessage): Promise<SendResult> {
+  const apiKey = env("MAILGUN_API_KEY");
   if (!apiKey) {
-    return { attempted: false, sent: false };
+    console.warn(`[mail] MAILGUN_API_KEY missing, not sending "${message.subject}" to ${message.to}`);
+    return { sent: false, error: "MAILGUN_API_KEY no esta configurada." };
   }
 
-  const fromAddress = cleanString(process.env.MAILGUN_FROM) || "support@mg.layunta.ar";
-  const domain = getMailgunDomain(fromAddress);
+  const from = env("MAILGUN_FROM") || "La Yunta <support@mg.layunta.ar>";
+  const domain = env("MAILGUN_DOMAIN") || from.slice(from.lastIndexOf("@") + 1).replace(/>$/, "");
+  const replyTo = env("CONTACT_EMAIL");
 
-  if (!domain) {
-    return {
-      attempted: true,
-      sent: false,
-      error: "No pudimos resolver el dominio de Mailgun.",
-    };
-  }
-
-  const endpoint = `https://api.mailgun.net/v3/${domain}/messages`;
-  const basicAuth = Buffer.from(`api:${apiKey}`).toString("base64");
-
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      Authorization: `Basic ${basicAuth}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: new URLSearchParams({
-      from: fromAddress,
-      to: reservation.contactValue,
-      subject: `Reserva recibida: ${reservation.eventTitle}`,
-      text: buildReservationEmailText(reservation),
-    }),
+  const body = new URLSearchParams({
+    from,
+    to: message.to,
+    subject: message.subject,
+    text: message.text,
   });
-
-  if (!response.ok) {
-    const errorBody = await response.text();
-    return {
-      attempted: true,
-      sent: false,
-      error: `Mailgun devolvio ${response.status}: ${errorBody.slice(0, 300)}`,
-    };
+  if (message.html) {
+    body.set("html", message.html);
+  }
+  if (replyTo) {
+    body.set("h:Reply-To", replyTo);
   }
 
-  return { attempted: true, sent: true };
+  try {
+    const response = await fetch(`https://api.mailgun.net/v3/${domain}/messages`, {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${Buffer.from(`api:${apiKey}`).toString("base64")}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body,
+    });
+
+    if (!response.ok) {
+      const error = `Mailgun devolvio ${response.status}: ${(await response.text()).slice(0, 300)}`;
+      console.error(`[mail] ${error}`);
+      return { sent: false, error };
+    }
+
+    return { sent: true };
+  } catch (error) {
+    console.error("[mail] request failed", error);
+    return { sent: false, error: error instanceof Error ? error.message : "Error de red." };
+  }
 }
