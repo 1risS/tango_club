@@ -136,8 +136,13 @@ const es: Dictionary = {
     },
   },
   host: {
-    bioPlaceholder:
-      "[Acá va la bio de Iris: quién es, cómo llegó al tango, las milongas que ama y por qué creó La Yunta.]",
+    bioShort:
+      "Aprendí a bailar tango a los 15 años, con mi papá. Mis abuelos se habían conocido en una milonga, así que en mi familia el tango viene de antes. Hoy quiero llevarte a las milongas que quiero, como llevaría a un amigo que viene de visita.",
+    bioLong: [
+      "Aprendí a bailar tango a los 15 años, con mi papá. Pero el tango ya estaba en la familia desde mucho antes: mis abuelos se conocieron en una milonga.",
+      "La milonga es mucho más que un lugar para bailar. Es donde Buenos Aires se encuentra: gente de todas las edades y de orígenes muy distintos, conocidos y desconocidos, que se abrazan y conversan sin palabras, escuchándose a través de la música. Después de tantos años, todavía me emociona.",
+      "Esa magia sutil es parte de quien soy, y es lo que quiero compartir con vos: una noche de milonga como la viviríamos entre amigos. Charlando, comiendo algo, brindando y riéndonos en la mesa, y saliendo a la pista cuando tengas ganas.",
+    ],
   },
   faq: {
     items: [

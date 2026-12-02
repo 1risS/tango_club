@@ -44,7 +44,11 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         <div>
           <p className="eyebrow" data-reveal="up">{t.hostTitle}</p>
           <h2 data-reveal="lines" className="font-display mt-4 text-4xl italic text-foreground md:text-5xl">{dict.home.host.title}</h2>
-          <p className="mt-6 rounded-lg border border-dashed border-line p-4 text-lg leading-8 text-muted">{dict.host.bioPlaceholder}</p>
+          <div data-reveal="up" className="mt-6 max-w-2xl space-y-5 text-lg leading-8 text-muted">
+            {dict.host.bioLong.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
           <p className="mt-5 text-lg text-foreground/90">
             {fill(dict.home.host.languages, { languages: formatList(HOST.languages[lang], lang) })}
           </p>

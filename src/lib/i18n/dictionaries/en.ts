@@ -137,8 +137,13 @@ const en = {
     },
   },
   host: {
-    bioPlaceholder:
-      "[Iris's bio goes here: who she is, how she found tango, the milongas she loves, and why she started La Yunta.]",
+    bioShort:
+      "I learned to dance tango at 15, with my dad. My grandparents had met at a milonga, so in my family tango goes back further than me. Now I'd love to take you to the milongas I love, the way I'd take a friend who's visiting.",
+    bioLong: [
+      "I learned to dance tango at 15, with my dad. But tango was in the family long before that: my grandparents met at a milonga.",
+      "A milonga is much more than a place to dance. It's where Buenos Aires comes together: people of every age and every background, friends and strangers, holding each other and talking without words, listening to each other through the music. After all these years, it still moves me.",
+      "That quiet magic is part of who I am, and it's what I want to share with you: a night at the milonga the way we'd spend it with friends. Chatting, eating, raising a glass and laughing at our table, and heading to the floor whenever you feel like it.",
+    ],
   },
   faq: {
     items: [

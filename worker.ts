@@ -13,7 +13,15 @@ type Env = {
 };
 
 const worker = {
-  fetch: handler.fetch,
+  fetch(request: Request, env: Env, ctx: unknown) {
+    // One canonical address: www.layunta.ar → layunta.ar (same path and query).
+    const url = new URL(request.url);
+    if (url.hostname === "www.layunta.ar") {
+      url.hostname = "layunta.ar";
+      return Response.redirect(url.toString(), 301);
+    }
+    return handler.fetch(request, env, ctx);
+  },
 
   async scheduled(_event: unknown, env: Env, ctx: { waitUntil: (promise: Promise<unknown>) => void }) {
     // Call our own protected route, so the cron runs exactly the same code as a manual call.

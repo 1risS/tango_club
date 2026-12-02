@@ -89,9 +89,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div>
           <p className="eyebrow" data-reveal="up">{t.host.eyebrow}</p>
           <h2 data-reveal="lines" className={sectionTitle}>{t.host.title}</h2>
-          <p data-reveal="up" className="mt-6 max-w-2xl rounded-lg border border-dashed border-line p-4 text-lg leading-8 text-muted">
-            {dict.host.bioPlaceholder}
-          </p>
+          <p data-reveal="up" className="mt-6 max-w-2xl text-lg leading-8 text-muted">{dict.host.bioShort}</p>
           <p className="mt-5 text-lg text-foreground/90">
             {fill(t.host.languages, { languages: formatList(HOST.languages[lang], lang) })}
           </p>

@@ -25,6 +25,13 @@
       "localConnectionString": "postgresql://omen_app:omen_local_dev@localhost:5432/omen_tango_club"
     }
   ],
+  // Keep the original *.workers.dev address working too.
+  "workers_dev": true,
+  // Own domain (zone on this Cloudflare account). www redirects to the bare domain in worker.ts.
+  "routes": [
+    { "pattern": "layunta.ar", "custom_domain": true },
+    { "pattern": "www.layunta.ar", "custom_domain": true }
+  ],
   "triggers": {
     // 14:00 UTC = 11:00 in Buenos Aires: "are you still coming?" emails for today's and tomorrow's nights.
     "crons": ["0 14 * * *"]
